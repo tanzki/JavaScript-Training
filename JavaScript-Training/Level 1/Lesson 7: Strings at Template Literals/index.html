@@ -1,12 +1,722 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>JavaScript Lesson 7</title>
+    <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <h1>Lesson 7 — Strings at Template Literals</h1>
+    <div class="main-container">
+      <!-- Header Title of Lessons with paragraph -->
+      <header>
+        <h1>Lesson 7 — Strings at Template Literals</h1>
+        <p>
+          Sa Lesson 6, natutuhan mo ang iba't ibang data types. Ngayon,
+          magfo-focus tayo sa String manipulation at sa mas modernong paraan ng
+          paggawa ng text output gamit ang Template Literals.
+        </p>
+      </header>
+
+      <!-- Section Article of of Lessons -->
+      <section>
+        <article>
+          <ol>
+            <li>
+              <!-- Article Title -->
+              <h3>Learning Objectives</h3>
+              <p>Pagkatapos ng lesson na ito, inaasahang kaya mo nang:</p>
+              <ol>
+                <li>
+                  Gumawa ng Strings gamit ang single quotes, double quotes, at
+                  backticks.
+                </li>
+                <li>Gumamit ng String concatenation.</li>
+                <li>Gumamit ng Template Literals.</li>
+                <li>Mag-insert ng variables sa String.</li>
+                <li>Gumawa ng multiline Strings.</li>
+                <li>Gumamit ng basic String methods.</li>
+                <li>Mag-format ng output nang mas malinis at readable.</li>
+              </ol>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>Ano ang String?</h3>
+              <p>
+                Ang String ay data type na ginagamit para mag-store ng text.
+              </p>
+
+              <pre>
+                <p>Examples:</p>
+                <code>
+                  <p>
+                    const developerName = "Tanzki";
+                    const country = 'Philippines';
+                    const career = `Full Stack Developer`;
+                  </p>
+                </code>
+              </pre>
+
+              <table>
+                <p>Puwede kang gumamit ng:</p>
+                <tr>
+                  <td>Syntax</td>
+                  <td>Example</td>
+                </tr>
+                <tr>
+                  <td>Double quotes</td>
+                  <td>"Hello World"</td>
+                </tr>
+                <tr>
+                  <td>Single quotes</td>
+                  <td>'Hello World'</td>
+                </tr>
+                <tr>
+                  <td>Backticks</td>
+                  <td>`Hello World`</td>
+                </tr>
+              </table>
+
+              <pre>
+                <p>Lahat ng ito ay String.</p>
+                <code>  
+                  <p>
+                    console.log(typeof "Hello");
+                    console.log(typeof 'JavaScript');
+                    console.log(typeof `Programming`);
+                  </p>
+                </code>
+
+                <p>Expected output:</p>
+                <code>
+                  <p>
+                    string
+                    string
+                    string
+                  </p>
+                </code>
+              </pre>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>String Concatenation</h3>
+              <p>Ang concatenation ay pagsasama ng Strings.</p>
+
+              <pre>
+                <p>Gamit ang + operator:</p>
+                <code>
+                  <p>
+                    const firstName = "Tanzki";
+                    const lastName = "Developer";
+                    const fullName = firstName + " " + lastName;
+                    console.log(fullName);
+                  </p>
+                </code>
+
+                <p>Expected Output:</p>
+                <code>
+                  <p>Tanzki Developer</p>
+                </code>
+
+                <p>Paano ito gumagana?</p>
+                <code>
+                  <p>firstName + " " + lastName</p>
+                </code>
+              </pre>
+
+              <p>Pinagsasama nito ang:</p>
+              <ol>
+                <li>Tanzki"</li>
+                <li>" " — space</li>
+                <li>"Developer"</li>
+              </ol>
+              <p>Result:</p>
+              <p>Tanzki Developer</p>
+
+              <pre>
+                <p>Another Example</p>
+                <code>
+                  <p>
+                    const developerName = "Tanzki";
+                    const age = 35;
+                    console.log("My name is " + developerName);
+                    console.log("I am " + age + " years old.");
+                  </p>
+                </code>
+
+                <p>Expected output:</p>
+                <code>
+                  <p>
+                    My name is Tanzki
+                    I am 35 years old.
+                  </p>
+                </code>
+              </pre>
+            </li>
+
+            <hr />
+
+            <li>
+              <!-- Article Title -->
+              <h3>Template Literals</h3>
+
+              <pre>
+                <p>Example:</p>
+                <code>
+                  <p>
+                    const developerName = "Tanzki";
+                    const age = 35;
+                    const message = `My name is ${developerName} and I am ${age} years old.`;
+                    console.log(message);
+                  </p>
+                </code>
+
+                <p>Expected output:</p>
+                <code>
+                  <p>My name is Tanzki and I am 35 years old.</p>
+                </code>
+              </pre>
+
+              <h4><b>Ano ang ${}?</b></h4>
+
+              <p>
+                Ang ${} ay ginagamit para mag-instert ng variable o expression
+                sa loob ng Template Literal
+              </p>
+
+              <pre>
+                <p>Example:</p>
+                <code>
+                  <p>
+                    const name = "Tanzki";
+                    console.log('Hello, ${name}!');
+                  </p>
+                </code>
+                
+                <p>Output:</p>
+                <code>
+                  <p>Hello, Tanzki!</p>
+                </code>
+                <p>Mas readable ito kaysa:</p>
+                <code>
+                  console.log("Hello, " + name + "!");
+                </code>
+                <h3><b>Comparison:</b></h3>
+                <p>Concatenation</p>
+                <code>
+                const message = "Hello, " + developerName + "!";
+                </code>
+                <p>Template Literal</p>
+                <code>
+                  const message = `Hello, ${developerName}!`;
+                </code>
+              </pre>
+
+              <p>
+                Parehong tama. Pero sa modern JavaScript, mas convenient ang
+                Template Literals kapag maraming variables sa isang String.
+              </p>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>Template Literals with Expressions</h3>
+              <p>
+                Hindi lang variables ang puwedeng ilagay sa ${}. Puwede rin ang
+                expressions.
+              </p>
+
+              <pre>
+                <p>Example:</p>
+
+                <code>
+                  <p>
+                    const firstNumber = 10;
+                    const secondNumber = 20;
+                    console.log(`The sum is ${firstNumber + secondNumber}.`);
+                  </p>
+                </code>
+
+                <p>Expected output:</p>
+                <code>
+                  The sun is 30
+                </code>
+
+                <p>Another example:</p>
+                <code>
+                  <p>
+                    const deeloperAge = 25;
+                    console.log('Next year, I will be ${diveloperAge +1} years old')
+                  </p>
+                </code>
+
+                <p>Expected output:</p>
+                <code>
+                  <p>
+                    Next year, I will be 36 years old.
+                  </p>
+                </code>
+                
+              </pre>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>Multiline Strings</h3>
+              <p>
+                Kapag gumagamit ng backticks, puwede kang gumawa ng multiline
+                Strings nang hindi gumagamit ng \n.
+              </p>
+
+              <pre>
+                <p>Example:</p>
+                <code>
+                  <p>
+                    const developerInformation = 'Developer Information
+                    name: Tanzki
+                    Age: 35
+                    Country: Philippines
+                    Career: Full Stack Developer
+                    ';
+                    console.log(developerInformation);
+                  </p>
+                  </code>
+
+                <p>Expected Output:</p>
+                <code>
+                  <p>
+                    Developer Information
+                    Name: Tanzki
+                    Age: 35
+                    Country: Philippines
+                    Career: Full Stack Developer
+                  </p>
+                </code>
+
+                <p>Kung ordinary String ang gamit:</p>
+                <code>
+                  <p>
+                    const message = "Hello\nWorld";
+                    console.log(message); 
+                  </p>
+                  </code>
+
+                <p>Expected Output:</p>
+                <code>
+                  <p>
+                    Hello
+                    World
+                  </p>
+                </code>
+              </pre>
+
+              <p>Ang \n ay newline character.</p>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>Basic String Methods</h3>
+              <p>
+                Ang String methods ay mga built-in functions na ginagamit para
+                manipulahin o i-process ang Strings.
+              </p>
+
+              <ol type="A">
+                <li>
+                  <h4>length</h4>
+                  <pre>
+                    <p>bBilang ng characters sa String.</p>
+                    <code>
+                      <p>
+                        const developerName = "Tanzki";
+                        console.log(developerName.length);
+                      </p>
+                    </code>
+
+                    <p>Output:</p>
+                    <code>
+                    </code>
+
+                    <p>Kasama sa bilang ang spaces.</p>
+                    <code>
+                      <p>
+                        const message = "Hello World";
+                        console.log(message.length);
+                      </p>
+                    </code>
+
+                    <p>Output:</p>
+                    <code>
+                      <p>11</p>
+                    </code>
+                  </pre>
+                </li>
+                <li>
+                  <h4>toUpperCase()</h4>
+                  <pre>
+                    <p>Ginagawang lowercase ang lahat ng letters.</p>
+                    <code>
+                      <p>
+                        const developerName = "Tanzki";
+                        console.log(developerName.toUpperCase());
+                      </p>
+                    </code>
+
+                    <p>Output:</p>
+                    <code>
+                      <p>TANZKI</p>
+                    </code>
+                  </pre>
+                </li>
+                <li>
+                  <h4>toLowerCase()</h4>
+                  <pre>
+                    <p>Ginagawang lowercase ang lahat ng letters.</p>
+                    <code>
+                      <p>
+                        const developerName = "TANZKI";
+                        console.log(developerName.toLowerCase());
+                      </p>
+                    </code>
+                  </pre>
+                </li>
+                <li>
+                  <h4>trim()</h4>
+                  <pre>
+                    <p>Tinatanggal ang spaces sa simula at dulo ng String.</p>
+                    <code>
+                      <p>
+                        const username = "Tanzki";
+                        console.log(username.trim());
+                      </p>
+                    </code>
+
+                    <p>Output:</p>
+                    <code>
+                      <p>Tanzki</p>
+                    </code>
+                  </pre>
+                </li>
+                <li>
+                  <h4>includes()</h4>
+                  <pre>
+                    <p>Tinitingnan kung mayroon ang isang text sa String.</p>
+                    <code>
+                      <p>
+                        const programmingLanguage = "JavaScript";
+                        console.log(programmingLanguage.includes("Script"));
+                        console.log(programmingLanguage.includes("Python"));
+                      </p>
+                    </code>
+
+                    <p></p>
+                    <code>
+                      <p>true false</p>
+                    </code>
+                  </pre>
+                </li>
+                <li>
+                  <h4>slice()</h4>
+                  <pre>
+                    <p>Kinukuha ang bahagi ng String.</p>
+                    <code>
+                      <p>
+                        const developerName = "Tanzki";
+                        console.log(developerName.slice(0, 3)); 
+                      </p>
+                    </code>
+
+                    <p></p>
+                    <code>
+                      <p>Tan</p>
+                    </code>
+                  </pre>
+                </li>
+              </ol>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>Complete Working Example</h3>
+              <p>File: index.html</p>
+              <pre>
+                <code>
+                  <p>
+                    &lt;!DOCTYPE html&gt;
+                    &lt;html lang="en"&gt;
+                    &lt;head&gt;
+                      &lt;title&gt;JavaScript Strings Practice&lt;/title&gt;
+                    &lt;/head&gt;
+                    &lt;body&gt;
+
+                      &lt;h1&gt;JavaScript Strings Practice&lt;/h1&gt;
+
+                      &lt;h2&gt;Developer Information&lt;/h2&gt;
+
+                      &lt;p id="developer-info"&gt;&lt;/p&gt;
+                      
+                      &lt;h2&gt;String Methods&lt;/h2&gt;
+
+                      &lt;p id="uppercase"&gt;&lt;/p&gt;
+                      &lt;p id="lowercase"&gt;&lt;/p&gt;
+                      &lt;p id="length"&gt;&lt;/p&gt;
+                      &lt;p id="trim"&gt;&lt;/p&gt;
+                      &lt;p id="includes"&gt;&lt;/p&gt;
+                      
+                      &lt;script&gt;
+                        // String Variables
+                        const developerName = "Tanzki";
+                        const developerCountry = "Philippines";
+                        const dreamCareer = "Full Stack Developer";
+
+                        // Template Literal
+                        const developerInformation = `
+                            Name: ${developerName}
+                            Country: ${developerCountry}
+                            Dream Career: ${dreamCareer}
+                        `;
+
+                        // String Methods
+                        const nameUppercase = developerName.toUpperCase();
+                        const nameLowercase = developerName.toLowerCase();
+                        const nameLength = developerName.length;
+                        const trimmedName = developerName.trim();
+                        const containsName = developerName.includes("z");
+
+                        // Console Output
+                        console.log("--- Developer Information ---");
+                        console.log(developerInformation);
+
+                        console.log("--- String Methods ---");
+                        console.log("Uppercase:", nameUppercase);
+                        console.log("Lowercase:", nameLowercase);
+                        console.log("Length:", nameLength);
+                        console.log("Trim:", trimmedName);
+                        console.log("Includes z:", containsName);
+
+                        // HTML Output
+                        document.getElementById("developer-info").textContent =
+                            developerInformation;
+
+                        document.getElementById("uppercase").textContent =
+                            "Uppercase: " + nameUppercase;
+
+                        document.getElementById("lowercase").textContent =
+                            "Lowercase: " + nameLowercase;
+
+                        document.getElementById("length").textContent =
+                            "Length: " + nameLength;
+
+                        document.getElementById("trim").textContent =
+                            "Trim: " + trimmedName;
+
+                        document.getElementById("includes").textContent =
+                            "Includes z: " + containsName;
+                      &lt;/script&gt;
+                      
+                    &lt;/body&gt;
+                    &lt;/html&gt;
+                  </p>
+                </code>
+              </pre>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>Hands-on Exercises</h3>
+              <!-- Exercise 1 -->
+              <section class="exercises">
+                <h4>Exercise 1 — String Concatenation</h4>
+                <p>File: exercise-01.html</p>
+                <p>Requirements:</p>
+                <ol>
+                  <li>
+                    Gumawa ng variables:
+                    <ul>
+                      <li>developerName</li>
+                      <li>developerAge</li>
+                      <li>developerCountry</li>
+                      <li>dreamCareer</li>
+                    </ul>
+                  </li>
+                  <li>Gumamit ng concatenation gamit ang +.</li>
+                  <li>Gumawa ng complete sentence tungkol sa developer.</li>
+                  <li>I-display sa Console.</li>
+                  <li>Gumawa ng multiline output gamit ang \n.</li>
+                </ol>
+              </section>
+              <pre>
+                <p>Expected output format:</p>
+                <code>
+                  <p>
+                    My name is Tanzki.
+                    I am 35 years old.
+                    I live in the Philippines.
+                    My dream career is Full Stack Developer.
+                  </p>
+                </code>
+              </pre>
+              <!-- Exercise 2 -->
+              <section class="exercises">
+                <h4>Exercise 2 — Template Literals</h4>
+                <p>File: exercise-02.html</p>
+                <p>Requirements:</p>
+                <ol>
+                  <li>Gumamit ng variables para sa developer information.</li>
+                  <li>Gumamit ng backticks.</li>
+                  <li>Gumamit ng ${} para sa variables.</li>
+                  <li>Gumamit ng expression sa loob ng Template Literal.</li>
+                  <li>Gumawa ng multiline String.</li>
+                  <li>I-display ang output sa Console.</li>
+                </ol>
+              </section>
+              <pre>
+                <p>Expected output format:</p>
+                <code>
+                  <p>
+                    Developer Profile
+                    Name: Tanzki
+                    Age: 35
+                    Country: Philippines
+                    Dream Career: Full Stack Developer
+                    Next year, I will be 36 years old.
+                  </p>
+                </code>
+              </pre>
+              <!-- Exercise 3 -->
+              <section class="exercises">
+                <h4>Exercise 3 — String Methods</h4>
+                <p>File: exercise-03.html</p>
+                <p></p>
+                <p>Gumawa ng program na gumagamit ng::</p>
+                <ul>
+                  <li>.length</li>
+                  <li>.toUpperCase()</li>
+                  <li>.toLowerCase()</li>
+                  <li>.trim()</li>
+                  <li>.includes()</li>
+                  <li>.slice()</li>
+                </ul>
+                <p>Requirements:</p>
+                <ol>
+                  <li>Gumawa ng developerName variable.</li>
+                  <li>Gumawa ng programmingLanguage variable.</li>
+                  <li>Gumamit ng lahat ng required String methods.</li>
+                  <li>I-display ang bawat result gamit ang console.log().</li>
+                  <li>Gumawa ng comments na nagpapaliwanag ng bawat method.</li>
+                </ol>
+              </section>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>Final Coding Challenge — Developer Profile Text Formatter</h3>
+              <p>
+                Gumawa ng Developer Profile Text Formatter na gumagamit ng
+                Strings, Concatenation, Template Literals, at String Methods.
+              </p>
+
+              <pre>
+                <p>Requirements</p>
+                  <p>Variables:</p>
+                <code>
+                  <p>
+                    developerName
+                    developerAge
+                    developerCountry
+                    dreamCareer
+                    programmingLanguage
+                  </p>
+                </code>
+              </pre>
+              <ol type="A">
+                <li>
+                  — Concatenation
+                  <p>Gumawa ng developer profile gamit ang + operator.</p>
+                </li>
+                <li>
+                  — Template Literals
+                  <p>Gumawa ng multiline profile gamit ang backticks.</p>
+                </li>
+                <li>
+                  — String Methods
+                  <p>Gamitin ang:</p>
+                  <ul>
+                    <li>length</li>
+                    <li>toUpperCase()</li>
+                    <li>toLowerCase()</li>
+                    <li>trim()</li>
+                    <li>includes()</li>
+                    <li>slice()</li>
+                  </ul>
+                </li>
+                <li>
+                  — HTML Output
+                  <p>I-display sa webpage ang:</p>
+                  <ul>
+                    <li>Original Name</li>
+                    <li>Uppercase Name</li>
+                    <li>Lowercase Name</li>
+                    <li>Name Length</li>
+                    <li>Trimmed Name</li>
+                    <li>Programming Language</li>
+                    <li>Career Information</li>
+                  </ul>
+                </li>
+                <li>
+                  — Button
+                  <p>Magdagdag ng button:</p>
+                  <p>Format Developer Information</p>
+                  <p>Kapag pinindot:</p>
+                  <ul>
+                    <li>I-display ang formatted profile.</li>
+                    <li>I-display ang uppercase name.</li>
+                    <li>I-display ang lowercase name.</li>
+                    <li>I-display ang length ng name.</li>
+                    <li>- I-display ang String methods results sa Console.</li>
+                  </ul>
+                  <p>
+                    Hint: Gamitin ang addEventListener() na natutuhan mo sa
+                    Lesson 2.
+                  </p>
+                </li>
+              </ol>
+            </li>~
+          </ol>
+        </article>
+      </section>
+    </div>
+
+    <script>
+      // Palitan ang '.your-scroll-container' ng class o #id ng nag-i-scroll mong div
+      const container = document.querySelector(".main-container");
+
+      if (container) {
+        // I-save ang scroll position ng div
+        container.addEventListener("scroll", function () {
+          localStorage.setItem("divScrollPos", container.scrollTop);
+        });
+
+        // Ibalik ang scroll position ng div pagka-load
+        window.addEventListener("load", function () {
+          const savedScroll = localStorage.getItem("divScrollPos");
+          if (savedScroll !== null) {
+            container.scrollTop = parseInt(savedScroll, 10);
+          }
+        });
+      }
+    </script>
   </body>
 </html>

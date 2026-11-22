@@ -362,10 +362,10 @@
 
           // Display whole Object Propety
           console.log("--- Whole Object Property ---");
-          console.log("Name: " + developer3.name);
-          console.log("Age: " + developer3.age);
-          console.log("Country: " + developer3.country);
-          console.log("Dream Career: " + developer3.dreamCareer);
+          console.log("Name: " + developer.name);
+          console.log("Age: " + developer.age);
+          console.log("Country: " + developer.country);
+          console.log("Dream Career: " + developer.dreamCareer);
 
           // Display whole Array
           console.log("--- Whole Array ---");
@@ -373,22 +373,22 @@
 
           // Display each Array
           console.log("--- Each Array ---");
-          console.log("1st Language: " + programmingLaguages3[0]);
-          console.log("2nd Language: " + programmingLaguages3[1]);
-          console.log("3rd Language: " + programmingLaguages3[2]);
+          console.log("1st Language: " + programmingLaguages[0]);
+          console.log("2nd Language: " + programmingLaguages[1]);
+          console.log("3rd Language: " + programmingLaguages[2]);
 
           // Used typeof on objet and array
           console.log("--- typeof on Object and Array ---");
-          console.log("typeof Developer: " + typeof developer3);
+          console.log("typeof Developer: " + typeof developer);
           console.log(
-            "typeof Programming Laguages: " + typeof programmingLaguages3,
+            "typeof Programming Laguages: " + typeof programmingLaguages,
           );
 
           // Verify array using Array.isArray()
           console.log("--- Verify Array.isArray() ---");
           console.log(
             "Is Programming Languages an array? " +
-              Array.isArray(programmingLaguages3),
+              Array.isArray(programmingLaguages),
           );
 
         &lt;/script&gt;
@@ -731,85 +731,170 @@
       &lt;/head&gt;
       &lt;body&gt;
 
-        &lt;h1&gt;Developer Data Type Information System &lt;/h1&gt;
+        &lt;h1&gt;Developer Data Type Information System&lt;h1&gt;
 
-        &lt;p&gt;Developer &lt;/p&gt;
+        &lt;h2&gt;Developer Information &lt;/h2&gt;
 
-        &lt;p id="name"&gt;&lt;/p&gt;
-        &lt;p id="age"&gt;&lt;/p&gt;
-        &lt;p id="country"&gt;&lt;/p&gt;
-        &lt;p id="career"&gt;&lt;/p&gt;
-        &lt;p id="skill-level"&gt;&lt;/p&gt;
+        &lt;h2 id="name"&gt; &lt;/p&gt;
+        &lt;h2 id="age"&gt; &lt;/p&gt;
+        &lt;h2 id="country"&gt; &lt;/p&gt;
+        &lt;h2 id="career"&gt; &lt;/p&gt;
+        &lt;h2 id="experience"&gt; &lt;/p&gt;
+        &lt;h2 id="learning"&gt; &lt;/p&gt;
+        &lt;h2 id="full-stack"&gt; &lt;/p&gt;
+
+
+        &lt;h2&gt;Object Information&lt;/h2&gt;
+
+        &lt;p id="object-info"&gt;&lt;/p&gt;
+
+        &lt;h2&gt;Programming Language &lt;/h2&gt;
+
+        &lt;p id="languages"&gt;&lt;/p&gt;
+
+        &lt;h2&gt;Data Types&lt;/h2&gt;
+
+        &lt;div id="data-types"&gt;&lt;/div&gt;
+
+        &lt;button id="showDataTypesBtn"&gt;Show Data Types&lt;/button&gt;
 
         &lt;script&gt;
-          // String variables
-          let developerName7 = "Tanzki";
-          let developerCountry7 = "Philippines";
-          let dreamCareer7 = "To be a Full Stack Web Developer";
+          // String Variables
+          const developerName = "Tanzki";
+          const developerCountry = "Philippines";
+          const dreamCareer = "Full Stack Web Developer";
 
-          // Number variables
-          let developerAge7 = 35;
-          let yearOfExperience7 = 1;
+          // Number Variables
+          const developerAge = 35;
+          const yearsOfExperience = 1;
 
-          // Boolean variables
-          let isLearningJavaScript7 = true;
-          let isFullStackDeveloper7 = false;
+          // Boolean Variables
+          const isLearningJavaScript = true;
+          const isFullStackDeveloper = false;
 
-          // Undefiened variable
-          let selectedProject7;
+          // Undefined Variable
+          let selectedProject;
 
-          // Null variable
-          const completedProject7 = null;
+          // Null Variable
+          const completedProject = null;
 
           // Object
-          const developerProfile7 = {
-            name: "Tanzki",
-            age: 35,
-            country: "Philippines",
-            dreamCareer: "To be a Full Stack Web Developer",
+          const developerProfile = {
+              name: "Tanzki",
+              age: 35,
+              country: "Philippines",
+              dreamCareer: "Full Stack Web Developer"
           };
 
           // Array
-          const programmingLanguages7 = [
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "PHP",
-            "Java",
-            "Python",
+          const programmingLanguages = [
+              "HTML",
+              "CSS",
+              "JavaScript",
+              "PHP",
+              "Java",
+              "Python"
           ];
 
-          // Display all variable from console.log();
-          console.log("Name: " + developerName7);
-          console.log("Country: " + developerCountry7);
-          console.log("Dream Career: " + dreamCareer7);
-          console.log("Age: " + developerAge7);
-          console.log("Year Of Experience: " + yearOfExperience7);
-          console.log("Is Learning JavaScript: " + isLearningJavaScript7);
-          console.log("Is Full Stack Developer: " + isFullStackDeveloper7);
-          console.log("Selected Project: " + selectedProject7);
-          console.log("Completed Project: " + completedProject7);
-          console.log("Developer Profile: " + developerProfile7);
-          console.log("Programming Languages: " + programmingLanguages7);
+          // Display Developer Information
+          document.getElementById("name").textContent =
+              "Name: " + developerName;
 
-          console.log("");
+          document.getElementById("age").textContent =
+              "Age: " + developerAge;
 
-          // Display the data types in the console using typeof
-          console.log("typeof developerName: " + typeof developerName);
-          console.log("typeof developerAge: " + typeof developerAge);
-          console.log(
-            "typeof isLearningJavaScript: " + typeof isLearningJavaScript,
-          );
-          console.log("typeof selectedProject: " + typeof selectedProject);
+          document.getElementById("country").textContent =
+              "Country: " + developerCountry;
 
-          // typeof null returns "object", which is a known JavaScript quirk
-          console.log("typeof completedProject: " + typeof completedProject);
-          console.log("typeof developerProfile: " + typeof developerProfile);
+          document.getElementById("career").textContent =
+              "Dream Career: " + dreamCareer;
 
-          // typeof an array returns "object", so Array.isArray() is used to verify it
-          console.log("typeof programmingLanguages: " + typeof programmingLanguages);
-          console.log("Is programmingLanguages an array? " + Array.isArray(programmingLanguages));
+          document.getElementById("experience").textContent =
+              "Years of Experience: " + yearsOfExperience;
 
+          document.getElementById("learning").textContent =
+              "Is Learning JavaScript: " + isLearningJavaScript;
+
+          document.getElementById("full-stack").textContent =
+              "Is Full Stack Developer: " + isFullStackDeveloper;
+
+          // Display Object Information
+          document.getElementById("object-info").textContent =
+              "Name: " + developerProfile.name +
+              " | Age: " + developerProfile.age +
+              " | Country: " + developerProfile.country +
+              " | Dream Career: " + developerProfile.dreamCareer;
+
+          // Display Programming Languages
+          document.getElementById("languages").textContent =
+              programmingLanguages.join(", ");
+
+          // Console Output
+          console.log("--- Developer Information ---");
+          console.log("Name:", developerName);
+          console.log("Age:", developerAge);
+          console.log("Country:", developerCountry);
+          console.log("Dream Career:", dreamCareer);
+          console.log("Years of Experience:", yearsOfExperience);
+          console.log("Is Learning JavaScript:", isLearningJavaScript);
+          console.log("Is Full Stack Developer:", isFullStackDeveloper);
+          console.log("Selected Project:", selectedProject);
+          console.log("Completed Project:", completedProject);
+
+          console.log("--- Developer Profile Object ---");
+          console.log(developerProfile);
+
+          console.log("--- Programming Languages Array ---");
+          console.log(programmingLanguages);
+
+          // Show Data Types Button
+          document.getElementById("showDataTypesBtn")
+          .addEventListener("click", function () {
+
+              // Data Type Information
+              const dataTypeInformation = [
+                  ["developerName", typeof developerName],
+                  ["developerCountry", typeof developerCountry],
+                  ["dreamCareer", typeof dreamCareer],
+                  ["developerAge", typeof developerAge],
+                  ["yearsOfExperience", typeof yearsOfExperience],
+                  ["isLearningJavaScript", typeof isLearningJavaScript],
+                  ["isFullStackDeveloper", typeof isFullStackDeveloper],
+                  ["selectedProject", typeof selectedProject],
+                  ["completedProject", typeof completedProject],
+                  ["developerProfile", typeof developerProfile],
+                  ["programmingLanguages", typeof programmingLanguages]
+              ];
+
+              // Display Data Types on the Webpage
+              const dataTypesElement =
+                  document.getElementById("data-types");
+
+              dataTypesElement.textContent = "";
+
+              dataTypeInformation.forEach(function (item) {
+
+                  const paragraph = document.createElement("p");
+
+                  paragraph.textContent =
+                      item[0] + ": " + item[1];
+
+                  dataTypesElement.appendChild(paragraph);
+              });
+
+              // Console Output
+              console.log("--- Data Types ---");
+
+              dataTypeInformation.forEach(function (item) {
+                  console.log(item[0] + ": " + item[1]);
+              });
+
+              // Verify Array
+              console.log(
+                  "Is programmingLanguages an array?",
+                  Array.isArray(programmingLanguages)
+              );
+          });
 
         &lt;/script&gt;
         
@@ -824,49 +909,48 @@
 
     <h1>Developer Data Type Information System</h1>
 
-    <h4>Developer Information</h4>
+    <h2>Developer Information</h2>
+
     <p id="name"></p>
     <p id="age"></p>
     <p id="country"></p>
-    <p id="dream-career"></p>
-    <p id="years-of-experience"></p>
-    <p id="is-learning-javascript"></p>
-    <p id="full-stack-developer"></p>
+    <p id="career"></p>
+    <p id="experience"></p>
+    <p id="learning"></p>
+    <p id="full-stack"></p>
 
-    <h4>Data Types</h4>
-    <button id="show-data-types-btn">Show Data Types</button>
-    <pre id="data-types-output"></pre>
+    <h2>Object Information</h2>
 
-    <h4>Object Information</h4>
-    <p id="profile-name"></p>
-    <p id="profile-age"></p>
-    <p id="profile-country"></p>
-    <p id="profile-dream-career"></p>
+    <p id="object-info"></p>
 
-    <h4>Programming Languages</h4>
-    <p id="language-1"></p>
-    <p id="language-2"></p>
-    <p id="language-3"></p>
-    <p id="language-4"></p>
+    <h2>Programming Languages</h2>
+
+    <p id="languages"></p>
+
+    <h2>Data Types</h2>
+
+    <div id="data-types"></div>
+
+    <button id="showDataTypesBtn">Show Data Types</button>
 
     <script>
-      // String variables
-      let developerName7 = "Tanzki";
-      let developerCountry7 = "Philippines";
-      let dreamCareer7 = "To be a Full Stack Web Developer";
+      // String Variables
+      const developerName7 = "Tanzki";
+      const developerCountry7 = "Philippines";
+      const dreamCareer7 = "Full Stack Web Developer";
 
-      // Number variables
-      let developerAge7 = 35;
-      let yearOfExperience7 = 1;
+      // Number Variables
+      const developerAge7 = 35;
+      const yearsOfExperience7 = 1;
 
-      // Boolean variables
-      let isLearningJavaScript7 = true;
-      let isFullStackDeveloper7 = false;
+      // Boolean Variables
+      const isLearningJavaScript7 = true;
+      const isFullStackDeveloper7 = false;
 
-      // Undefiened variable
+      // Undefined Variable
       let selectedProject7;
 
-      // Null variable
+      // Null Variable
       const completedProject7 = null;
 
       // Object
@@ -874,7 +958,7 @@
         name: "Tanzki",
         age: 35,
         country: "Philippines",
-        dreamCareer: "To be a Full Stack Web Developer",
+        dreamCareer: "Full Stack Web Developer",
       };
 
       // Array
@@ -887,45 +971,104 @@
         "Python",
       ];
 
-      // Display all variable from console.log();
-      console.log("Name: " + developerName7);
-      console.log("Country: " + developerCountry7);
-      console.log("Dream Career: " + dreamCareer7);
-      console.log("Age: " + developerAge7);
-      console.log("Year Of Experience: " + yearOfExperience7);
-      console.log("Is Learning JavaScript: " + isLearningJavaScript7);
-      console.log("Is Full Stack Developer: " + isFullStackDeveloper7);
-      console.log("Selected Project: " + selectedProject7);
-      console.log("Completed Project: " + completedProject7);
-      console.log("Developer Profile: " + developerProfile7);
-      console.log("Programming Languages: " + programmingLanguages7);
+      // Display Developer Information
+      document.getElementById("name").textContent = "Name: " + developerName7;
 
-      console.log("");
+      document.getElementById("age").textContent = "Age: " + developerAge7;
 
-      // Display the data types in the console using typeof
-      console.log("typeof developerName: " + typeof developerName7);
-      console.log("typeof developerAge: " + typeof developerAge7);
-      console.log(
-        "typeof isLearningJavaScript: " + typeof isLearningJavaScript7,
-      );
-      console.log("typeof selectedProject: " + typeof selectedProject7);
+      document.getElementById("country").textContent =
+        "Country: " + developerCountry7;
 
-      console.log("");
+      document.getElementById("career").textContent =
+        "Dream Career: " + dreamCareer7;
 
-      // typeof null returns "object", which is a known JavaScript quirk
-      console.log("typeof completedProject: " + typeof completedProject7);
-      console.log("typeof developerProfile: " + typeof developerProfile7);
+      document.getElementById("experience").textContent =
+        "Years of Experience: " + yearsOfExperience7;
 
-      console.log("");
+      document.getElementById("learning").textContent =
+        "Is Learning JavaScript: " + isLearningJavaScript7;
 
-      // typeof an array returns "object", so Array.isArray() is used to verify it
-      console.log(
-        "typeof programmingLanguages: " + typeof programmingLanguages7,
-      );
-      console.log(
-        "Is programmingLanguages an array? " +
-          Array.isArray(programmingLanguages7),
-      );
+      document.getElementById("full-stack").textContent =
+        "Is Full Stack Developer: " + isFullStackDeveloper7;
+
+      // Display Object Information
+      document.getElementById("object-info").textContent7 =
+        "Name: " +
+        developerProfile7.name +
+        " | Age: " +
+        developerProfile7.age +
+        " | Country: " +
+        developerProfile7.country +
+        " | Dream Career: " +
+        developerProfile7.dreamCareer;
+
+      // Display Programming Languages
+      document.getElementById("languages").textContent =
+        programmingLanguages7.join(", ");
+
+      // Console Output
+      console.log("--- Developer Information ---");
+      console.log("Name:", developerName7);
+      console.log("Age:", developerAge7);
+      console.log("Country:", developerCountry7);
+      console.log("Dream Career:", dreamCareer7);
+      console.log("Years of Experience:", yearsOfExperience7);
+      console.log("Is Learning JavaScript:", isLearningJavaScript7);
+      console.log("Is Full Stack Developer:", isFullStackDeveloper7);
+      console.log("Selected Project:", selectedProject7);
+      console.log("Completed Project:", completedProject7);
+
+      console.log("--- Developer Profile Object ---");
+      console.log(developerProfile7);
+
+      console.log("--- Programming Languages Array ---");
+      console.log(programmingLanguages7);
+
+      // Show Data Types Button
+      document
+        .getElementById("showDataTypesBtn")
+        .addEventListener("click", function () {
+          // Data Type Information
+          const dataTypeInformation = [
+            ["developerName", typeof developerName7],
+            ["developerCountry", typeof developerCountry7],
+            ["dreamCareer", typeof dreamCareer7],
+            ["developerAge", typeof developerAge7],
+            ["yearsOfExperience", typeof yearsOfExperience7],
+            ["isLearningJavaScript", typeof isLearningJavaScript7],
+            ["isFullStackDeveloper", typeof isFullStackDeveloper7],
+            ["selectedProject", typeof selectedProject7],
+            ["completedProject", typeof completedProject7],
+            ["developerProfile", typeof developerProfile7],
+            ["programmingLanguages", typeof programmingLanguages7],
+          ];
+
+          // Display Data Types on the Webpage
+          const dataTypesElement = document.getElementById("data-types");
+
+          dataTypesElement.textContent = "";
+
+          dataTypeInformation.forEach(function (item) {
+            const paragraph = document.createElement("p");
+
+            paragraph.textContent = item[0] + ": " + item[1];
+
+            dataTypesElement.appendChild(paragraph);
+          });
+
+          // Console Output
+          console.log("--- Data Types ---");
+
+          dataTypeInformation.forEach(function (item) {
+            console.log(item[0] + ": " + item[1]);
+          });
+
+          // Verify Array
+          console.log(
+            "Is programmingLanguages an array?",
+            Array.isArray(programmingLanguages),
+          );
+        });
     </script>
 
     <hr />
@@ -936,8 +1079,8 @@
         <li>Q1:- B</li>
         <li>Q2:- A</li>
         <li>Q3:- B</li>
-        <li>Q4:- B</li>
-        <li>Q5:- C</li>
+        <li>Q4:- C</li>
+        <li>Q5:- B</li>
         <li>Q6:- A</li>
         <li>Q7:- B</li>
       </ul>
