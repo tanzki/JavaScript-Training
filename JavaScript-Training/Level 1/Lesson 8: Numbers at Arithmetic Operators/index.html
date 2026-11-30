@@ -3,10 +3,224 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link
+      rel="shortcut icon"
+      href="/img/png/favicon-peeking-panel-blue-cyan-32.png"
+      type="image/png" />
     <title>JavaScript Lesson 8</title>
+    <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <h1>Lesson 8 — Numbers at Arithmetic Operators</h1>
+    <div class="main-container">
+      <!-- Header Title of Lessons with paragraph -->
+      <header>
+        <h1>Lesson 8 — Numbers at Arithmetic Operators</h1>
+        <p>
+          Sa Lesson 8, pag-aaralan natin kung paano gumamit ng Numbers at
+          Arithmetic Operators para makagawa ng mathematical calculations gamit
+          ang JavaScript.
+        </p>
+        <section>
+          <article>
+            <p>
+              Ito ay mahalaga sa paggawa ng real-world applications tulad ng:
+            </p>
+            <br />
+            <ul>
+              <li>Calculator</li>
+              <li>Shopping cart at total price</li>
+              <li>Salary computation</li>
+              <li>Billing system</li>
+              <li>Inventory system</li>
+            </ul>
+          </article>
+        </section>
+      </header>
+
+      <!-- Section Article of of Lessons -->
+      <section>
+        <article>
+          <ol>
+            <li>
+              <!-- Article Title -->
+              <h3>Learning Objectives</h3>
+              <p>Pagkatapos ng lesson na ito, inaasahang kaya mo nang:</p>
+              <ol>
+                <li>Gumamit ng Number data type.</li>
+                <li>Mag-add, subtract, multiply, at divide.</li>
+                <li>Gumamit ng modulus %.</li>
+                <li>Gumamit ng exponentiation **.</li>
+                <li>Gumamit ng increment ++ at decrement --.</li>
+                <li>Sundin ang tamang order of operations.</li>
+                <li>
+                  Gumamit ng arithmetic sa loob ng variables at Template
+                  Literals.
+                </li>
+              </ol>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>Review: JavaScript Number</h3>
+              <p>
+                Sa JavaScript, ang Number ay ginagamit para mag-store ng numeric
+                values.
+              </p>
+
+              <pre>
+                <p>Halimbawa:</p>
+                <code>
+                  let age = 35;
+                  let price = 150.50;
+                  let quantity = 5;
+                  let temperature = 36.5;
+                </code>
+              </pre>
+
+              <p>
+                May dalawang karaniwang uri ng numeric values na makikita mo:
+              </p>
+              <ul>
+                <li>Integer — whole number tulad ng 35, 100, at 500.</li>
+                <li>- Decimal — may decimal point tulad ng 150.50 at 36.5.</li>
+              </ul>
+
+              <pre>
+                <p>Maaari mong malaman ang data type gamit ang typeof:</p>
+                <code>
+                  let age = 35;
+                  console.log(typeof age);
+                </code>
+
+                <p>Expected output:</p>
+                <code>
+                  number
+                </code>
+              </pre>
+            </li>
+
+            <hr />
+
+            <li>
+              <h3>Arithmetic Operators</h3>
+              <p>
+                Ito ang mga pangunahing mathematical operators sa JavaScript.
+              </p>
+
+              <table>
+                <p>Puwede kang gumamit ng:</p>
+                <tr>
+                  <td>Operator</td>
+                  <td>Pangalan</td>
+                  <td>Halimbawa</td>
+                  <td>Result</td>
+                </tr>
+                <tr>
+                  <td>+</td>
+                  <td>Addition</td>
+                  <td>10 + 5</td>
+                  <td>15</td>
+                </tr>
+                <tr>
+                  <td>-</td>
+                  <td>Subtraction</td>
+                  <td>10 - 5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td>*</td>
+                  <td>Multiplication</td>
+                  <td>10 * 5</td>
+                  <td>50</td>
+                </tr>
+                <tr>
+                  <td>/</td>
+                  <td>Division</td>
+                  <td>10 / 5</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>%</td>
+                  <td>Modulus</td>
+                  <td>10 % 3</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>**</td>
+                  <td>Exponentiation</td>
+                  <td>2 ** 3</td>
+                  <td>8</td>
+                </tr>
+              </table>
+
+              <pre>
+                <p></p>
+                <code>
+                  <p>
+                    
+                  </p>
+                </code>
+              </pre>
+            </li>
+            <hr />
+            <li>
+              <h3>Final Challenge — Developer Salary Calculator</h3>
+              <p>
+                Scenario: Gumagawa ka ng simpleng Salary Calculator para sa
+                isang software developer. Kailangan mong i-compute ang kanyang
+                daily, weekly, at monthly salary.
+              </p>
+
+              <!-- Challenge Code -->
+              <pre>
+                <h3>Challenge Coding</h3>
+                
+                <code>
+                  <p>File: challenge.html</p>
+
+                  &lt;!DOCTYPE html&gt;
+                  &lt;html lang="en"&gt;
+                  &lt;head&gt;
+                    &lt;title&gt;Developer Salary Calculator&lt;/title&gt;
+                  &lt;/head&gt;
+                  &lt;body&gt;
+
+                    &lt;h1&gt;Developer Salary Calculator&lt;/h1&gt;
+
+                    &lt;button id="calculateBtn"&gt;Calculate Salary&lt;/button&gt;
+
+                    &lt;div id="output"&gt;&lt;/div&gt;
+
+                    &lt;script&gt;
+                    
+                    &lt;/script&gt;
+                    
+                  &lt;/body&gt;
+                  &lt;/html&gt;
+                </code>
+
+                <button class="copy-btn">Copy</button>
+              </pre>
+
+              <h2>Chalennge Coding Output:</h2>
+              <pre>
+                <code>
+
+                  <h3>Developer Salary Calculator</h3>
+
+                  <button id="calculateBtn">Calculate Salary</button>
+
+                  <div id="output"></div>
+
+                </code>
+              </pre>
+            </li>
+          </ol>
+        </article>
+      </section>
+    </div>
   </body>
 </html>

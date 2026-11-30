@@ -1,231 +1,398 @@
+@import url("https://googleapis.com");
+
 :root {
-  --bg: #f2f4f8;
-  --surface: #ffffff;
-  --ink: #1a2233;
-  --muted: #5b6577;
-  --line: #d9dee8;
-  --accent: #2f4fd1;
-  --accent-dark: #233ba3;
-  --code-bg: #131a2b;
-  --code-ink: #dbe4ff;
-  --code-edge: #6f8cff;
+  /* Font Colors */
+  --text-heading: #04d2fb; /* Ice Cyan */
+  --text-paragraph: #04eafe; /* Electric Blue */
+  --text-accent: #fbbf24; /* Warm Amber */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1320;
-    --surface: #161d2e;
-    --ink: #e6ebf5;
-    --muted: #9aa5bb;
-    --line: #2a3348;
-    --accent: #7f9bff;
-    --accent-dark: #a3b6ff;
-    --code-bg: #0a0f1b;
-    --code-ink: #dbe4ff;
-    --code-edge: #7f9bff;
-  }
-}
-
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
+  font-family: "Ubuntu", sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
-  max-width: 46rem;
-  background: var(--bg);
-  color: var(--ink);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  background-image: url("../../../img/Background.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #cbd5e1;
+  overflow-x: hidden;
 }
 
-p {
-  margin: 0 0 0.85rem;
+/* Secondary Background Glassy Style */
+.main-container {
+  border-radius: 16px;
+  max-width: 85rem;
+  width: 95%;
+  height: calc(100dvh - 2.4rem);
+  margin: 1.2rem auto;
+
+  /* Scrollable Child Container */
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
 }
 
-/* Title heading */
-h1 {
-  margin: 0 0 1.5rem;
-  font-size: 3.5rem;
-  line-height: 1.2;
+/* Header and Section Cards */
+header,
+section {
+  margin: 16px;
+  padding: 24px;
+
+  /* 1. Frosted Glass Blur and Saturation */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(0, 212, 255, 0.06) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+
+  /* 2. Thin Glass Edge (Brighter on top and left) */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+
+  /* 3. Depth (Drop Shadow) and Inner Glow Highlight */
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 2px rgba(0, 212, 255, 0.15);
+
+  color: var(--text-paragraph);
+}
+
+/* Headings */
+header > h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   text-align: center;
-  letter-spacing: 0.1em;
+  color: var(--text-heading);
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 10, 25, 0.65);
+  margin: 20px 0;
+  display: inline;
 }
 
-/* Lesson headings */
-h2 {
-  margin: 0.5rem 0 0.75rem;
-  font-size: 1.75rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+/* Header Paragraph (Fluid width using max-width and auto margins) */
+header > p {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 1.65;
+  word-spacing: 1.6px;
+  letter-spacing: 1.5px;
+  color: var(--text-paragraph);
 }
 
-h3 {
-  margin: 3.5rem 0 1rem;
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--accent);
-  font-size: 1.3rem;
-  line-height: 1.3;
-  color: var(--accent-dark);
+/* Article Container (Fluid layout centered on screen) */
+article {
+  width: 100%;
+  max-width: 900px;
+  margin: 16px auto;
+  padding: 0 1.5rem;
 }
 
-h4 {
-  margin: 3.5rem 0 1rem;
-  padding-top: 1.25rem;
-  font-size: 1.3rem;
-  line-height: 1.3;
-  color: var(--accent-dark);
+/* Parent Ordered List Marker */
+article > ol > li::marker {
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1.65;
+  text-shadow: 0 1px 4px rgba(0, 10, 25, 0.5);
+  color: var(--text-paragraph);
+  text-align: center;
+  list-style-position: inside;
 }
 
-/* "Example #", "Code:", "Output:" labels */
-p > b:only-child {
-  display: inline-block;
-  margin-top: 1.5rem;
-  color: var(--muted);
+/* Child / Nested Ordered List Marker */
+article > ol ol > li::marker {
+  font-size: 1.1rem;
+  font-weight: normal;
+  line-height: 1.65;
+  text-shadow: 0 1px 4px rgba(0, 10, 25, 0.5);
+  color: var(--text-paragraph);
+}
+
+/* Ordered List Paragraph */
+article > ol > li > p {
+  text-align: center;
+  color: var(--text-paragraph);
+  word-spacing: 1.6px;
+  letter-spacing: 1.5px;
+  line-height: 1.65;
+  text-shadow: 0 1px 4px rgba(0, 10, 25, 0.5);
+  max-width: 700px;
+  margin: 16px auto;
+}
+
+/* Nested Ordered List Block (Centered block across all screen sizes) */
+article > ol > li > ol {
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px auto;
+  padding-left: 1.5rem;
+  word-spacing: 1.6px;
+  letter-spacing: 1.5px;
+  line-height: 1.65;
+  text-shadow: 0 1px 4px rgba(0, 10, 25, 0.5);
+  color: var(--text-paragraph);
+}
+
+/* Responsive Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  color: var(--text-paragraph);
+  word-spacing: 1.6px;
+  letter-spacing: 1.5px;
+  line-height: 1.65;
+  text-shadow: 0 1px 4px rgba(0, 10, 25, 0.5);
+  margin: 30px 0;
+}
+
+/* Table Header Cells */
+table th {
+  padding: 14px 18px;
+  font-size: 0.9rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-heading);
+  text-shadow: 0 1px 6px rgba(0, 15, 35, 0.7);
 }
 
+td {
+  padding: 13px 18px;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s ease;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Pre & Code Block (Centered with auto-wrap on smaller screens) */
+article > ol > li > pre,
+article > ol > li > ol > li > pre {
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 1.25rem 1.5rem;
+
+  /* Enable line wrapping for long code lines */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: normal;
+}
+
+/* Paragraph Inside Pre */
+article > ol > li > pre > p,
+article > ol > li > ol > li > pre > p {
+  text-align: center;
+  color: var(--text-paragraph);
+  word-spacing: 1.6px;
+  letter-spacing: 1.5px;
+  line-height: 1.65;
+  text-shadow: 0 1px 4px rgba(0, 10, 25, 0.5);
+  margin: 20px 0px -10px 0;
+  width: 100%;
+}
+
+/* Code Inside Pre */
+article > ol > li > pre > code,
+article > ol > li > ol > li > pre > code {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+  color: var(--text-paragraph);
+  word-spacing: 1.6px;
+  letter-spacing: 1.2px;
+  line-height: 1.65;
+  text-shadow: 0 1px 4px rgba(0, 10, 25, 0.5);
+
+  /* Ensure code follows container text wrapping */
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Horizontal Divider */
 hr {
-  margin: 4em 0;
-}
-
-/* Code blocks */
-pre {
-  margin: 0.25rem 0 1.25rem;
-  padding: 1.1rem 1.25rem;
-  overflow-x: auto;
-  background: var(--code-bg);
-  color: var(--code-ink);
-  border-left: 4px solid var(--code-edge);
-  border-radius: 0 8px 8px 0;
-  font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  tab-size: 2;
-}
-
-/* Lists */
-ol,
-ul {
-  margin: 0 0 1.1rem;
-  padding-left: 1.6rem;
-}
-
-li {
-  margin-bottom: 0.35rem;
-}
-
-li::marker {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-ul ul {
-  margin: 0.4rem 0 0.6rem;
-}
-
-i {
-  padding: 0.05em 0.35em;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  font-style: normal;
-  font-family: ui-monospace, Consolas, Menlo, monospace;
-  font-size: 0.9em;
-}
-
-/* Output paragraphs filled by JavaScript */
-#output,
-#name,
-#age,
-#career,
-#country,
-#skill-level,
-#dream-career,
-#current-course,
-#selected-course,
-#is-learning,
-#programming-language,
-#lesson-number,
-#learning-status {
-  margin: 0 0 0.5rem;
-  padding: 0.6rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-}
-
-#output:empty,
-#name:empty,
-#age:empty,
-#country:empty,
-#skill-level:empty,
-#dream-career:empty,
-#current-course:empty,
-#selected-course:empty,
-#is-learning:empty,
-#lesson-number:empty,
-#programming-language:empty,
-#learning-status:empty {
-  display: none;
-}
-
-/* Button */
-button {
-  margin: 1.25rem 0;
-  padding: 0.7rem 1.4rem;
   border: 0;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
-  font: inherit;
+  height: 2px;
+  margin: 28px 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 212, 255, 0.4) 20%,
+    #ffffff 50%,
+    rgba(0, 212, 255, 0.4) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.7);
+}
+
+/* 1. Left-aligned headings inside article/section */
+section article h3 {
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* 2. Consistent left alignment for <ol> and <ul> */
+section ol,
+section ul {
+  padding-left: 1.5rem; /* Balanced left spacing to align numbers and bullets */
+  margin-bottom: 16px;
+}
+
+section li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* Nested <ul> inside an <ol> */
+section ol ul {
+  margin-top: 8px;
+  padding-left: 1.25rem;
+}
+
+/* Section Child inside Orderlist and List */
+/* 3. Left-aligned and responsive Code Block (<pre>) */
+section pre {
+  background: rgba(0, 15, 30, 0.55);
+  border: 1px solid rgba(76, 209, 236, 0.25);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0 20px 0;
+  text-align: left;
+
+  /* Prevent long lines of code from overflowing on small screens */
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: auto;
+}
+
+section pre code {
+  font-family:
+    "Fira Code", monospace; /* Falls back to default font if unavailable */
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  display: block;
+}
+
+button {
   font-weight: 600;
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    transform 0.1s;
+  padding: 3px 15px;
+  border-radius: 10px;
+  background-color: #04eafe;
+  margin: 2em auto auto auto;
 }
 
-button:hover {
-  background: var(--accent-dark);
+/* Transparent Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-button:active {
-  transform: translateY(1px);
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-button:focus-visible {
-  outline: 3px solid var(--code-edge);
-  outline-offset: 3px;
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
 }
 
-@media (prefers-color-scheme: dark) {
-  button {
-    color: #0e1320;
-  }
-}
-
-@media (max-width: 600px) {
+/* =========================================
+  RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ========================================= */
+@media (max-width: 768px) {
   body {
-    padding: 1.5rem 1rem 3rem;
-    font-size: 1rem;
+    background-attachment: scroll;
   }
 
-  h1 {
-    font-size: 1.5rem;
+  .main-container {
+    width: 96%;
+    margin: 0.75rem auto;
+    height: calc(100dvh - 1.5rem);
   }
 
-  pre {
-    font-size: 0.78rem;
-    padding: 0.9rem;
+  header,
+  section {
+    margin: 10px 8px;
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
+  header > h1 {
+    font-size: 1.45rem;
+    margin: 12px 0;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 12px 0;
+  }
+
+  header > p {
+    padding: 0.5rem;
+    font-size: 0.92rem;
+    letter-spacing: 0.8px;
+  }
+
+  article {
+    padding: 0 0.75rem;
+    margin: 10px auto;
+  }
+
+  /* Move list markers inside on smaller screens to prevent left-edge clipping */
+  article > ol {
+    list-style-position: inside;
+  }
+
+  article > ol > li > p {
+    letter-spacing: 0.8px;
+    font-size: 0.92rem;
+  }
+
+  article > ol > li > ol {
+    padding-left: 1.2rem;
+    letter-spacing: 0.8px;
+    font-size: 0.9rem;
+  }
+
+  article > ol > li > pre {
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+
+  table th,
+  td {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
   }
 }

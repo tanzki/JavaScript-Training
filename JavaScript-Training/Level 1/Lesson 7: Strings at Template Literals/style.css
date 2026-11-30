@@ -15,7 +15,7 @@
 }
 
 body {
-  background-image: url("../../img/Background.jpeg");
+  background-image: url("../../../img/Background.jpeg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -301,6 +301,14 @@ section pre code {
   font-size: 0.95rem;
   line-height: 1.5;
   display: block;
+}
+
+button {
+  font-weight: 600;
+  padding: 3px 15px;
+  border-radius: 10px;
+  background-color: #04eafe;
+  margin: 2em auto auto auto;
 }
 
 /* Transparent Scrollbar */

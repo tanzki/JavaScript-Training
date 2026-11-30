@@ -14,7 +14,7 @@
       <header>
         <h1>Lesson 7 — Strings at Template Literals</h1>
         <p>
-          Sa Lesson 6, natutuhan mo ang iba't ibang data types. Ngayon,
+          Sa Lesson 7, natutuhan mo ang iba't ibang data types. Ngayon,
           magfo-focus tayo sa String manipulation at sa mas modernong paraan ng
           paggawa ng text output gamit ang Template Literals.
         </p>
@@ -252,8 +252,8 @@
                 <p>Another example:</p>
                 <code>
                   <p>
-                    const deeloperAge = 25;
-                    console.log('Next year, I will be ${diveloperAge +1} years old')
+                    const developerAge = 25;
+                    console.log('Next year, I will be ${developerAge +1} years old')
                   </p>
                 </code>
 
@@ -280,12 +280,12 @@
                 <p>Example:</p>
                 <code>
                   <p>
-                    const developerInformation = 'Developer Information
+                    const developerInformation = `Developer Information
                     name: Tanzki
                     Age: 35
                     Country: Philippines
                     Career: Full Stack Developer
-                    ';
+                    `;
                     console.log(developerInformation);
                   </p>
                   </code>
@@ -334,7 +334,7 @@
                 <li>
                   <h4>length</h4>
                   <pre>
-                    <p>bBilang ng characters sa String.</p>
+                    <p>Bilang ng characters sa String.</p>
                     <code>
                       <p>
                         const developerName = "Tanzki";
@@ -363,7 +363,7 @@
                 <li>
                   <h4>toUpperCase()</h4>
                   <pre>
-                    <p>Ginagawang lowercase ang lahat ng letters.</p>
+                    <p>Ginagawang uppercase ang lahat ng letters.</p>
                     <code>
                       <p>
                         const developerName = "Tanzki";
@@ -383,7 +383,7 @@
                     <p>Ginagawang lowercase ang lahat ng letters.</p>
                     <code>
                       <p>
-                        const developerName = "TANZKI";
+                        const developerName = "  TANZKI  ";
                         console.log(developerName.toLowerCase());
                       </p>
                     </code>
@@ -439,6 +439,7 @@
                     <code>
                       <p>Tan</p>
                     </code>
+                    <p>Ang slice(0, 3) ay nagsisimula sa index 0 at nagtatapos bago ang index 3.</p>
                   </pre>
                 </li>
               </ol>
@@ -567,6 +568,61 @@
                   </p>
                 </code>
               </pre>
+              <!-- Exercise 1 Code -->
+              <pre>
+                <h3>Exercise 1</h3>
+                <code>
+                  <p>File: exercise-01.html</p>
+                    &lt;!DOCTYPE html&gt;
+                    &lt;html lang="en"&gt;
+                    &lt;head&gt;
+                      &lt;title&gt;JavaScript Strings Practice&lt;/title&gt;
+                    &lt;/head&gt;
+                    &lt;body&gt;
+
+                      &lt;h1&gt;JavaScript Strings Practice&lt;/h1&gt;
+                      &lt;h2&gt;Developer Information&lt;/h2&gt;
+
+                      &lt;script&gt;
+                        
+                        // 1. Variables
+                        let developerName = "Tanzki";
+                        let developerAge = 35;
+                        let developerCountry = "Philippines";
+                        let dreamCareer = "Full Stack Developer";
+                        
+                        // 2 & 3. Concatenation using + to build a complete sentence
+                        let developerSentence =
+                          "My name is " + developerName + "\n" +
+                          "I am " + developerAge + " years old\n" +
+                          "I live in " + developerCountry + "\n" +
+                          "My dream career is " + dreamCareer;
+
+
+
+                        // 4 Display in the console
+                        console.log(developerSentence);
+
+                        // 5. Display Multiline in the Console
+                        let multilineOutput =
+                          "Developer Profile\n" +
+                          "=====================\n" +
+                          "Name: " + developerName + "\n" +
+                          "Age: " + developerAge + "\n" +
+                          "Country: " + developerCountry + "\n" +
+                          "Dream Career: " + dreamCareer + "\n";
+
+                        console.log(multilineOutput);
+                      &lt;/script&gt;
+                      
+                    &lt;/body&gt;
+                    &lt;/html&gt;
+
+                </code>
+
+                <button class="copy-btn">Copy</button>
+              </pre>
+
               <!-- Exercise 2 -->
               <section class="exercises">
                 <h4>Exercise 2 — Template Literals</h4>
@@ -594,6 +650,51 @@
                   </p>
                 </code>
               </pre>
+
+              <!-- Exercise 2 Code -->
+              <pre>
+                <h3>Exercise 2</h3>
+                <code>
+                  <p>File: exercise-02.html</p>
+                  
+                    &lt;!DOCTYPE html&gt;
+                    &lt;html lang="en"&gt;
+                    &lt;head&gt;
+                      &lt;title&gt;JavaScript Strings Practice&lt;/title&gt;
+                    &lt;/head&gt;
+                    &lt;body&gt;
+
+                      &lt;h1&gt;JavaScript Strings Practice&lt;/h1&gt;
+                      &lt;h2&gt;Developer Profile&lt;/h2&gt;
+
+                      &lt;script&gt;
+                        // Variables
+                        let developerName = "Tanzki";
+                        let developerAge = 35;
+                        let developerCountry = "Philippines";
+                        let dreamCareer = "Full Stack Developer";
+
+                        let profile = `
+                        Developer Profile
+
+                        Name: ${developerName}
+                        Age: ${developerAge}
+                        Country: ${developerCountry}
+                        Dream Career: ${dreamCareer}
+
+                        Next year. I will be ${developerAge + 1} years old`;
+
+                        // Display in the Console
+                        console.log(profile);
+                      &lt;/script&gt;
+                      
+                    &lt;/body&gt;
+                    &lt;/html&gt;
+                </code>
+
+                <button class="copy-btn">Copy</button>
+              </pre>
+
               <!-- Exercise 3 -->
               <section class="exercises">
                 <h4>Exercise 3 — String Methods</h4>
@@ -617,6 +718,80 @@
                   <li>Gumawa ng comments na nagpapaliwanag ng bawat method.</li>
                 </ol>
               </section>
+
+              <!-- Exercise 3 Code -->
+              <pre>
+                <h3>Exercise 3</h3>
+                <code>
+                  <p>File: exercise-03.html</p>
+
+                    &lt;!DOCTYPE html&gt;
+                    &lt;html lang="en"&gt;
+                    &lt;head&gt;
+                      &lt;title&gt;JavaScript Strings Practice&lt;/title&gt;
+                    &lt;/head&gt;
+                    &lt;body&gt;
+
+                      &lt;h1&gt;JavaScript Strings Practice&lt;/h1&gt;
+                      &lt;h2&gt;Developer Information&lt;/h2&gt;
+
+                      &lt;script&gt;
+                        // Variables
+                        let developerName3 = "Tanzki";
+                        let programmingLanguage = "JavaScript";
+
+                        // String Methods
+                        // Using UPPER CASE
+                        let nameUpperCase = developerName3.toUpperCase();
+                        let languageUpperCase = programmingLanguage.toUpperCase();
+
+                        // Using lower case
+                        let nameLowerCase = developerName3.toLowerCase();
+                        let languageLowerCase = programmingLanguage.toLowerCase();
+
+                        // Using Length
+                        let nameLength = developerName3.length;
+                        let languageLength = programmingLanguage.length;
+
+                        // Using Trim
+                        let nameTrimmed = developerName3.trim();
+                        let languageTrimmed = programmingLanguage.trim();
+
+                        // Using Includes
+                        let nameContains = developerName3.includes('z');
+                        let languageContains = programmingLanguage.includes('z');
+
+                        // Display String Method in the Console
+                        console.log(`
+                          Upper Case of Developer Name: ${nameUpperCase}
+                          Upper Case of Programming Language: ${languageUpperCase}
+                          
+                          Lower Case of Developer Name: ${nameLowerCase}
+                          Lower Case of Programming Language: ${languageLowerCase}
+
+                          Length of Developer Name: ${nameLength}
+                          Part of Programming Language: ${programmingLanguage.slice(0, 4)}
+
+                          Trim of Developer Name: ${nameTrimmed}
+                          Trim of Programming Language: ${languageTrimmed}
+
+                          Includes with 'z' Developer Name: ${nameContains}
+                          Includes with 'z' Programming Language: ${languageContains}
+
+                          `)
+
+                        // .slice(start, end) extracts part of a string
+                        // start is included, end is NOT included
+                        console.log("Slice (0, 4):", programmingLanguage.slice(0, 4)); // Java
+                        console.log("Slice (4):", programmingLanguage.slice(4)); // Script
+                      &lt;/script&gt;
+                      
+                    &lt;/body&gt;
+                    &lt;/html&gt;
+                </code>
+
+                <button class="copy-btn">Copy</button>
+              </pre>
             </li>
 
             <hr />
@@ -691,32 +866,120 @@
                     Hint: Gamitin ang addEventListener() na natutuhan mo sa
                     Lesson 2.
                   </p>
+
+                  <!-- Challenge Code -->
+                  <pre>
+                    <h3>Challenge Coding</h3>
+                    <code>
+                      <p>File: challenge.html</p>
+
+                      &lt;!DOCTYPE html&gt;
+                      &lt;html lang="en"&gt;
+                      &lt;head&gt;
+                        &lt;title&gt;Developer Profile Text Formatter&lt;/title&gt;
+                      &lt;/head&gt;
+                      &lt;body&gt;
+
+                        &lt;h1&gt;Developer Profile Text Formatter&lt;/h1&gt;
+
+                        &lt;button id="formatBtn"&gt;Format Developer Information&lt;/button&gt;
+
+                        &lt;div id="output"&gt;Developer Profile Text Formatter&lt;/div&gt;
+
+                        &lt;script&gt;
+                          // Developer Profile Variables.
+                          let developerName4 = "Tanzki";
+                          let developerAge4 = 35;
+                          let developerCountry4 = "Philippines";
+                          let dreamCareer4 = "Full Stack Developer";
+                          let programmingLanguage4 = "JavaScript";
+
+                          // Concatination using + operator
+                          let concatProfile =
+                            "Developer Profile\n" +
+                            "Name: " + developerName4.trim() + "\n" +
+                            "Age: " + developerAge4 + "\n" +
+                            "Country: " + developerCountry4 + "\n" +
+                            "Dream Career: " + dreamCareer4 + "\n" +
+                            "Programming Language: " + programmingLanguage4;
+
+                          // Multi Line using template literals (``)
+                          let templateProfile = `
+                          Developer Profile
+
+                          Name: ${developerName4.trim()}
+                          Age: ${developerAge4}
+                          Country: ${developerCountry4}
+                          Dream Career: ${dreamCareer4}
+                          Programming Language: ${programmingLanguage4}
+
+                          Turning ${developerAge4 + 1} next year
+                          `;
+
+                          // String Methods
+                          let nameLength2 = developerName4.length;
+                          let upperName2 = developerName4.trim().toUpperCase();
+                          let lowerName2 = developerName4.trim().toLowerCase();
+                          let trimmedName2 = developerName4.trim();
+                          let hasScript2 = programmingLanguage4.includes("Script");
+                          let firstFour2 = programmingLanguage4.slice(0, 4);
+
+                          // Button with addEventListener()
+                          const formatBtn = document.getElementById("formatBtn");
+                          const output = document.getElementById("output");
+
+                          // Diplay result on HTML
+                          formatBtn.addEventListener("click", function () {
+                            output.innerHTML = `
+                              &lt;p&gt;&lt;strong&gt;Original Name:&lt;/strong&gt; "${developerName4}"&lt;/p&gt;
+                              &lt;p&gt;&lt;strong&gt;Uppercase Name:&lt;/strong&gt; ${upperName2}&lt;/p&gt;
+                              &lt;p&gt;&lt;strong&gt;Lowercase Name:&lt;/strong&gt; ${lowerName2}&lt;/p&gt;
+                              &lt;p&gt;&lt;strong&gt;Name Length:&lt;/strong&gt; ${nameLength2}&lt;/p&gt;
+                              &lt;p&gt;&lt;strong&gt;Trimmed Name:&lt;/strong&gt; "${trimmedName2}"&lt;/p&gt;
+                              &lt;p&gt;&lt;strong&gt;Programming Language:&lt;/strong&gt; "${programmingLanguage4}"&lt;/p&gt;
+                              &lt;p&gt;&lt;strong&gt;Career Information:&lt;/strong&gt; ${trimmedName2}, ${developerAge4 + 1} years old from ${developerCountry4}, dreams of becoming a ${dreamCareer4}.&lt;/p&gt;
+                              &lt;hr /&gt;
+                              &lt;p&gt;&lt;strong&gt;Formatted Profile:&lt;/strong&gt;&lt;/p&gt;
+                              &lt;p&gt;&lt;strong&gt;${templateProfile}&lt;/strong&gt;&lt;/p&gt;
+                              `;
+
+                            // Display the String method results in the Console
+                            console.log("Concatenated profile:\n" + concatProfile);
+                            console.log("Template literal profile:\n" + templateProfile);
+                            console.log("Length of original name:", nameLength2);
+                            console.log("toUpperCase():", upperName2);
+                            console.log("toLowerCase():", lowerName2);
+                            console.log("trim():", trimmedName2);
+                            console.log("includes('Script'):", hasScript2);
+                            console.log("slice(0, 4):", firstFour2);
+                          });
+                        &lt;/script&gt;
+                        
+                      &lt;/body&gt;
+                      &lt;/html&gt;
+                    </code>
+
+                    <button class="copy-btn">Copy</button>
+                  </pre>
                 </li>
               </ol>
-            </li>~
+
+              <h2>Chalennge Coding Output:</h2>
+              <pre>
+                <code>
+
+                  <h1>Developer Profile Text Formatter</h1>
+
+                  <button id="formatBtn">Format Developer Information</button>
+
+                  <div id="output"></div>
+
+                </code>
+              </pre>
+            </li>
           </ol>
         </article>
       </section>
     </div>
-
-    <script>
-      // Palitan ang '.your-scroll-container' ng class o #id ng nag-i-scroll mong div
-      const container = document.querySelector(".main-container");
-
-      if (container) {
-        // I-save ang scroll position ng div
-        container.addEventListener("scroll", function () {
-          localStorage.setItem("divScrollPos", container.scrollTop);
-        });
-
-        // Ibalik ang scroll position ng div pagka-load
-        window.addEventListener("load", function () {
-          const savedScroll = localStorage.getItem("divScrollPos");
-          if (savedScroll !== null) {
-            container.scrollTop = parseInt(savedScroll, 10);
-          }
-        });
-      }
-    </script>
   </body>
 </html>
