@@ -235,18 +235,18 @@ let totalMonthlyIncome = monthlySalary + overtimePay;
 let hourlyRate = dailyRate / hoursPerDay;
 
 // Salary summary using a template literal (multiline string)
-let salarySummary = `Developer Name: ${developerName}\
-Daily Rate: ${dailyRate}\
-Working Days: ${workingDays}\
-Hours Per Day: ${hoursPerDay}\
-Overtime Hours: ${overtimeHours}\
-Overtime Rate: ${overtimeRate}\
+let salarySummary = `Developer Name: ${developerName}
+Daily Rate: ${dailyRate}
+Working Days: ${workingDays}
+Hours Per Day: ${hoursPerDay}
+Overtime Hours: ${overtimeHours}
+Overtime Rate: ${overtimeRate}
 
-Weekly Salary: ${weeklySalary}\
-Monthly Salary: ${monthlySalary}\
-Overtime Pay: ${overtimePay}\
-Total Monthly Income: ${totalMonthlyIncome}\
-Hourly Rate: ${hourlyRate}\
+Weekly Salary: ${weeklySalary}
+Monthly Salary: ${monthlySalary}
+Overtime Pay: ${overtimePay}
+Total Monthly Income: ${totalMonthlyIncome}
+Hourly Rate: ${hourlyRate}
 `;
 
 // Output the Salary information when clicked calculate button
@@ -265,5 +265,4 @@ calculateBtn.addEventListener("click", function () {
     console.log(`Overtime Pay = ${overtimeHours} * ${overtimeRate} = ${overtimePay}`);
     console.log(`Total Monthly Income = ${monthlySalary} + ${overtimePay} = ${totalMonthlyIncome}`);
     console.log(`Hourly Rate = ${dailyRate} / ${hoursPerDay} = ${hourlyRate}`);
-})
-
+});
